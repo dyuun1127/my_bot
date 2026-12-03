@@ -64,7 +64,7 @@ my_bot/
 │   └── forecast_20261127.json
 ├── bot.py                    # Slack Socket Mode 봇 (/stock, /briefing, @멘션)
 ├── send_briefing.py          # Slack Webhook 브리핑 전송 (--dry-run 지원)
-├── stock_report.py           # 관심 종목 일괄 출력 연습 스크립트
+├── stock_report.py           # 관심 종목 일괄 조회 · 상승 종목 필터링 스크립트
 ├── check_01.py ~ check_05.py # 차시별 로컬 자동 점검 스크립트
 ├── requirements.txt          # Python 의존성 목록
 └── .gitignore                # .env, 가상환경, 캐시, 학습 자료 폴더 제외

@@ -6,15 +6,17 @@ MY_SYMBOLS = ["TSLA", "AAPL", "NVDA"]  # 내 관심 종목으로 바꿔 보세�
 
 def build_report(symbols: list[str]) -> str:
     # TODO(1): 컴프리헨션으로 종목마다 format_quote(get_quote(s)) 를 만든 리스트
-    lines = []
+    lines = [format_quote(get_quote(s)) for s in symbols]
     # TODO(2): "\n".join(...) 으로 여러 줄 메시지 만들기
-    return ""
+    return "\n".join(lines)
 
 
 def rising_only(symbols: list[str]) -> str:
     """도전: 상승한(change > 0) 종목만 출력하기"""
     # TODO(도전): get_quote 결과가 None 이 아니고 change > 0 인 것만 골라 format_quote
-    return "도전 과제를 풀어 보세요"
+    quotes = [get_quote(s) for s in symbols]
+    rising = [format_quote(q) for q in quotes if q and q["change"] > 0]
+    return "\n".join(rising) or "오늘 오른 종목이 없어요"
 
 
 if __name__ == "__main__":
